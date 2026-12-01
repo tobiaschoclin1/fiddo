@@ -1,5 +1,6 @@
 // Enviar mensaje de prueba
-const ACCESS_TOKEN = 'APP_USR-2754056481994256-070212-7991aaf186cdb1dbb30678ae33a6f78b-576243586';
+const ACCESS_TOKEN = process.env.ML_ACCESS_TOKEN;
+if (!ACCESS_TOKEN) { console.error('Falta ML_ACCESS_TOKEN (env)'); process.exit(1); }
 const ORDER_ID = '2000012694313576';
 
 async function sendMessage() {
