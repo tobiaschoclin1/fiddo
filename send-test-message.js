@@ -1,5 +1,6 @@
 // Enviar mensaje de prueba
-const ACCESS_TOKEN = 'REDACTED';
+const ACCESS_TOKEN = process.env.ML_ACCESS_TOKEN;
+if (!ACCESS_TOKEN) { console.error('Falta ML_ACCESS_TOKEN (env)'); process.exit(1); }
 const ORDER_ID = '2000012694313576';
 
 async function sendMessage() {
