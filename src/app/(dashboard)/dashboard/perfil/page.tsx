@@ -23,6 +23,7 @@ export default function PerfilPage() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "" });
 
   useEffect(() => {
@@ -150,7 +151,9 @@ export default function PerfilPage() {
             {userProfile?.mercadolibre.connected ? (
               <button
                 onClick={async () => {
-                  if (confirm('¿Estás seguro de que deseas desconectar tu cuenta de MercadoLibre?')) {
+                  if (!confirmDisconnect) { setConfirmDisconnect(true); return; }
+                  setConfirmDisconnect(false);
+                  {
                     try {
                       const res = await fetch('/api/auth/mercadolibre/disconnect', { method: 'POST' });
                       if (res.ok) {
@@ -166,7 +169,7 @@ export default function PerfilPage() {
                 }}
                 className="px-4 py-2 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded-lg transition"
               >
-                Desconectar
+                {confirmDisconnect ? "Confirmar desconexión" : "Desconectar"}
               </button>
             ) : (
               <div className="flex flex-col items-end gap-2">
