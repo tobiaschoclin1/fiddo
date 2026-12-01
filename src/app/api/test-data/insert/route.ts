@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { PrismaClient } from '@prisma/client';
+import { isProduction } from '@/lib/dev-only';
 
 const prisma = new PrismaClient();
 
 export async function POST() {
+  if (isProduction()) return new NextResponse(null, { status: 404 });
   try {
     const session = await auth();
 
