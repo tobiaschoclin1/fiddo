@@ -43,19 +43,23 @@ export default function ClientesPage() {
         setUserProfile(data);
 
         if (data.mercadolibre.connected) {
-          const testCustomers = localStorage.getItem('test_customers');
-          if (testCustomers) {
-            setCustomers(JSON.parse(testCustomers));
-          } else {
-            try {
-              const customersRes = await fetch('/api/customers');
-              if (customersRes.ok) {
-                const customersData = await customersRes.json();
-                setCustomers(customersData.customers || []);
-              }
-            } catch (error) {
-              console.error('Error cargando clientes:', error);
+          try {
+            const customersRes = await fetch('/api/customers');
+            if (customersRes.ok) {
+              const customersData = await customersRes.json();
+              setCustomers(
+                (customersData.items || []).map((c: any) => ({
+                  id: c.mercadolibreId,
+                  name: [c.firstName, c.lastName].filter(Boolean).join(' ') || c.nickname,
+                  email: c.email ?? undefined,
+                  orders_count: c.purchaseCount ?? 0,
+                  total_spent: c.totalSpent ?? 0,
+                  location: c.province ?? undefined,
+                }))
+              );
             }
+          } catch (error) {
+            console.error('Error cargando clientes:', error);
           }
         }
       } catch (error) {
