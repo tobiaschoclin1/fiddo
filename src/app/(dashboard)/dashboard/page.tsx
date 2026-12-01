@@ -55,37 +55,20 @@ export default function DashboardPage() {
         const data = await res.json();
         setUserProfile(data);
 
-        // Load test data from localStorage
-        const testProducts = JSON.parse(localStorage.getItem('test_products') || '[]');
-        const testCustomers = JSON.parse(localStorage.getItem('test_customers') || '[]');
-        const testOrders = JSON.parse(localStorage.getItem('test_orders') || '[]');
-
-        // Limpiar datos antiguos si usan el formato viejo (amount en vez de total_amount)
-        if (testOrders.length > 0 && testOrders[0].amount !== undefined && testOrders[0].total_amount === undefined) {
-          console.log('Limpiando datos antiguos...');
-          localStorage.removeItem('test_products');
-          localStorage.removeItem('test_customers');
-          localStorage.removeItem('test_orders');
-          setStats({
-            totalProducts: 0,
-            totalCustomers: 0,
-            totalOrders: 0,
-            revenue: 0,
-          });
-          setLoading(false);
-          return;
-        }
-
-        const totalRevenue = testOrders.reduce((sum: number, order: any) => {
-          const amount = order.total_amount || 0;
-          return sum + amount;
-        }, 0);
+        const [productsRes, customersRes, ordersRes] = await Promise.all([
+          fetch('/api/products'),
+          fetch('/api/customers'),
+          fetch('/api/orders'),
+        ]);
+        const products = productsRes.ok ? await productsRes.json() : { total: 0 };
+        const customers = customersRes.ok ? await customersRes.json() : { total: 0 };
+        const orders = ordersRes.ok ? await ordersRes.json() : { items: [] };
 
         setStats({
-          totalProducts: testProducts.length,
-          totalCustomers: testCustomers.length,
-          totalOrders: testOrders.length,
-          revenue: totalRevenue || 0,
+          totalProducts: products.total ?? 0,
+          totalCustomers: customers.total ?? 0,
+          totalOrders: orders.items?.length ?? 0,
+          revenue: (orders.items ?? []).reduce((sum: number, o: any) => sum + (o.total_amount || 0), 0),
         });
       } catch (error) {
         console.error('Error:', error);
@@ -255,8 +238,8 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Test Data - only show if connected */}
-        {isConnected && (
+        {/* Test Data - solo en desarrollo y si está conectado */}
+        {isConnected && process.env.NODE_ENV !== 'production' && (
           <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div>
