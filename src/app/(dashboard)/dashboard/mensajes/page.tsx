@@ -15,9 +15,10 @@ interface UserProfile {
 }
 
 interface Customer {
-  id: string;
+  id: string; // mercadolibreId del comprador
   name?: string;
   email?: string;
+  packId?: string | null; // lastOrderId de /api/customers (pack_id de la orden)
 }
 
 function MensajesContent() {
@@ -40,9 +41,17 @@ function MensajesContent() {
         setUserProfile(data);
 
         if (data.mercadolibre.connected) {
-          const testCustomers = localStorage.getItem('test_customers');
-          if (testCustomers) {
-            setCustomers(JSON.parse(testCustomers));
+          const customersRes = await fetch('/api/customers');
+          if (customersRes.ok) {
+            const { items } = await customersRes.json();
+            setCustomers(
+              (items as any[]).map((c) => ({
+                id: c.mercadolibreId,
+                name: [c.firstName, c.lastName].filter(Boolean).join(' ') || c.nickname,
+                email: c.email ?? undefined,
+                packId: c.lastOrderId ?? null,
+              }))
+            );
           }
         }
 
@@ -86,11 +95,14 @@ function MensajesContent() {
 
     setSending(true);
     try {
+      const recipients = customers
+        .filter((c) => selectedCustomers.has(c.id))
+        .map((c) => ({ buyerId: c.id, packId: c.packId ?? null }));
       const res = await fetch('/api/messages/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerIds: Array.from(selectedCustomers),
+          recipients,
           message: message.trim(),
         }),
       });
