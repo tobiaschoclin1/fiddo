@@ -50,7 +50,9 @@ export async function GET() {
         });
 
         if (mlResponse.ok) {
-          mercadolibreProfile = await mlResponse.json();
+          const full = await mlResponse.json();
+        // Solo lo que usa el cliente: no exponer email, teléfono ni datos personales de ML.
+        mercadolibreProfile = { id: full.id, nickname: full.nickname, site_id: full.site_id };
         }
       } catch (error) {
         console.log('Error obteniendo perfil de MercadoLibre:', error);

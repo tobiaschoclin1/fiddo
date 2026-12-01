@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { isProduction } from '@/lib/dev-only';
 
 function base64URLEncode(str: Buffer) {
   return str.toString('base64')
@@ -9,6 +10,7 @@ function base64URLEncode(str: Buffer) {
 }
 
 export async function GET() {
+  if (isProduction()) return new NextResponse(null, { status: 404 });
   // Generar code_verifier y code_challenge para PKCE
   const codeVerifier = base64URLEncode(crypto.randomBytes(32));
   const codeChallenge = base64URLEncode(
