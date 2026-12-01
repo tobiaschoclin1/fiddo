@@ -1,53 +1,30 @@
 // src/app/api/webhooks/mercadolibre/route.ts
+// ML exige respuesta 200 rápida (si no, reintenta). Acá solo se valida y se responde;
+// el procesamiento pesado va en tareas separadas, no en este request.
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient();
+const HANDLED_TOPICS = new Set(['orders_v2', 'messages', 'items', 'items_prices']);
 
 export async function POST(request: Request) {
+  let body: { topic?: string; resource?: string; user_id?: number | string } = {};
   try {
-    const body = await request.json();
-
-    console.log('📩 Webhook recibido de MercadoLibre:', JSON.stringify(body, null, 2));
-
-    // MercadoLibre envía diferentes tipos de notificaciones
-    const { topic, resource } = body;
-
-    // Responder rápidamente a ML (importante)
-    // El procesamiento real se haría de forma asíncrona
-
-    switch (topic) {
-      case 'orders_v2':
-        console.log('🛒 Nueva orden recibida:', resource);
-        // TODO: Procesar nueva orden
-        break;
-
-      case 'messages':
-        console.log('💬 Nuevo mensaje recibido:', resource);
-        // TODO: Procesar nuevo mensaje
-        break;
-
-      case 'items':
-        console.log('📦 Cambio en producto:', resource);
-        // TODO: Actualizar producto
-        break;
-
-      default:
-        console.log('ℹ️ Tipo de notificación no manejada:', topic);
-    }
-
-    return NextResponse.json({ success: true }, { status: 200 });
-
-  } catch (error) {
-    console.error('❌ Error procesando webhook de MercadoLibre:', error);
-    // Aún así devolver 200 para que ML no reintente
+    body = await request.json();
+  } catch {
+    // Body inválido: igual respondemos 200 para que ML no reintente en loop.
     return NextResponse.json({ success: false }, { status: 200 });
-  } finally {
-    await prisma.$disconnect();
   }
+
+  const topic = body.topic ?? 'desconocido';
+  if (HANDLED_TOPICS.has(topic)) {
+    console.log(`📩 ML webhook topic=${topic} resource=${body.resource ?? '-'} user=${body.user_id ?? '-'}`);
+  } else {
+    console.log(`ℹ️ ML webhook topic no manejado: ${topic}`);
+  }
+
+  return NextResponse.json({ success: true }, { status: 200 });
 }
 
-// MercadoLibre también hace GET para validar la URL
+// ML hace GET para validar la URL
 export async function GET() {
   return NextResponse.json({ status: 'ok' }, { status: 200 });
 }
