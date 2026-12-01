@@ -1,5 +1,6 @@
 // Listar órdenes del usuario para probar mensajes
-const ACCESS_TOKEN = 'REDACTED';
+const ACCESS_TOKEN = process.env.ML_ACCESS_TOKEN;
+if (!ACCESS_TOKEN) { console.error('Falta ML_ACCESS_TOKEN (env)'); process.exit(1); }
 const USER_ID = '576243586';
 
 async function listOrders() {

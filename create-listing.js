@@ -1,7 +1,8 @@
 // Crear publicación de prueba
 // Uso: node create-listing.js ACCESS_TOKEN
 
-const ACCESS_TOKEN = process.argv[2] || 'REDACTED';
+const ACCESS_TOKEN = process.argv[2] || process.env.ML_ACCESS_TOKEN;
+if (!ACCESS_TOKEN) { console.error('Falta ML_ACCESS_TOKEN (env) o token como argumento'); process.exit(1); }
 
 async function createListing() {
   try {
