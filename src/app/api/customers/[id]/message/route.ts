@@ -1,47 +1,7 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/session';
-
-const prisma = new PrismaClient();
-
-async function getValidAccessToken(userId: string) {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-
-  if (!user || !user.mercadolibreRefreshToken || !user.mercadolibreTokenExpiresAt) {
-    throw new Error('Usuario no conectado a Mercado Libre.');
-  }
-
-  if (new Date() > new Date(user.mercadolibreTokenExpiresAt.getTime() - 5 * 60 * 1000)) {
-    const tokenResponse = await fetch('https://api.mercadolibre.com/oauth/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-      body: new URLSearchParams({
-        grant_type: 'refresh_token',
-        client_id: process.env.MERCADOLIBRE_APP_ID!,
-        client_secret: process.env.MERCADOLIBRE_SECRET_KEY!,
-        refresh_token: user.mercadolibreRefreshToken,
-      }),
-    });
-
-    if (!tokenResponse.ok) throw new Error('No se pudo refrescar el token de Mercado Libre.');
-
-    const newTokens = await tokenResponse.json();
-    const expiresAt = new Date(Date.now() + newTokens.expires_in * 1000);
-
-    await prisma.user.update({
-      where: { id: userId },
-      data: {
-        mercadolibreAccessToken: newTokens.access_token,
-        mercadolibreRefreshToken: newTokens.refresh_token,
-        mercadolibreTokenExpiresAt: expiresAt,
-      },
-    });
-
-    return newTokens.access_token;
-  }
-
-  return user.mercadolibreAccessToken;
-}
+import { getValidAccessToken } from '@/lib/mercadolibre-tokens';
 
 export async function POST(
   req: Request,
@@ -93,8 +53,6 @@ export async function POST(
   } catch (error) {
     console.error('Error enviando mensaje:', error);
     return NextResponse.json({ message: 'Error en el servidor' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
