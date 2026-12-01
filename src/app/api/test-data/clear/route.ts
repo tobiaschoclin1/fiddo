@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isProduction } from '@/lib/dev-only';
 
 export async function POST() {
+  if (isProduction()) return new NextResponse(null, { status: 404 });
   try {
     const session = await auth();
 
