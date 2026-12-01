@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { isProduction } from '@/lib/dev-only';
 
 export async function GET(request: NextRequest) {
+  if (isProduction()) return new NextResponse(null, { status: 404 });
   const searchParams = request.nextUrl.searchParams;
   const code = searchParams.get('code');
   const error = searchParams.get('error');

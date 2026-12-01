@@ -1,6 +1,7 @@
 "use client";
 
 export default function TestEnvPage() {
+  if (process.env.NODE_ENV === 'production') return null;
   const appId = process.env.NEXT_PUBLIC_MERCADOLIBRE_APP_ID;
   const redirectUri = process.env.NEXT_PUBLIC_MERCADOLIBRE_REDIRECT_URI;
   const appUrl = process.env.NEXT_PUBLIC_APP_URL;
