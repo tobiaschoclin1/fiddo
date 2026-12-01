@@ -124,15 +124,24 @@ export async function GET(request: Request) {
       expires_in: tokens.expires_in,
     });
 
-    // Permitir múltiples usuarios de Fiddo conectados a la misma cuenta de MercadoLibre
-    console.log('✅ Múltiples usuarios pueden conectarse a la misma cuenta de MercadoLibre');
+    // Una cuenta de MercadoLibre solo puede estar vinculada a un usuario de Fiddo.
+    // Los refresh tokens de ML son de un solo uso: dos usuarios con la misma cuenta se pisan los tokens.
+    const mlUserId = tokens.user_id.toString();
+    const alreadyLinked = await prisma.user.findFirst({
+      where: { mercadolibreId: mlUserId, NOT: { id: userId } },
+      select: { id: true },
+    });
+    if (alreadyLinked) {
+      console.warn('⚠️ Cuenta de MercadoLibre ya vinculada a otro usuario de Fiddo:', mlUserId);
+      return NextResponse.redirect(`${baseUrl}/dashboard?error=AccountInUse`);
+    }
 
     const expiresAt = new Date(Date.now() + tokens.expires_in * 1000);
 
     await prisma.user.update({
       where: { id: userId },
       data: {
-        mercadolibreId: tokens.user_id.toString(),
+        mercadolibreId: mlUserId,
         mercadolibreAccessToken: tokens.access_token,
         mercadolibreRefreshToken: tokens.refresh_token,
         mercadolibreTokenExpiresAt: expiresAt,
