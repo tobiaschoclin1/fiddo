@@ -29,6 +29,14 @@ export default function DashboardPage() {
   const router = useRouter();
   const { notify } = useToast();
   const { t } = useLanguage();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === 'AccountInUse') {
+      notify('Esa cuenta de MercadoLibre ya está conectada a otro usuario de Fiddo.', 'error');
+      router.replace('/dashboard');
+    }
+  }, [notify, router]);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [stats, setStats] = useState<Stats>({
     totalProducts: 0,
