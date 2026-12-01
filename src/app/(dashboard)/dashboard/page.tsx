@@ -37,6 +37,7 @@ export default function DashboardPage() {
     revenue: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -210,7 +211,9 @@ export default function DashboardPage() {
                 onClick={async (e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  if (confirm('¿Estás seguro de que deseas desconectar tu cuenta de MercadoLibre?')) {
+                  if (!confirmDisconnect) { setConfirmDisconnect(true); return; }
+                  setConfirmDisconnect(false);
+                  {
                     try {
                       const res = await fetch('/api/auth/mercadolibre/disconnect', { method: 'POST' });
                       if (res.ok) {
@@ -226,7 +229,7 @@ export default function DashboardPage() {
                 }}
                 className="px-6 py-2 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded-lg transition"
               >
-                Desconectar
+                {confirmDisconnect ? "Confirmar desconexión" : "Desconectar"}
               </button>
             ) : (
               <button

@@ -60,3 +60,8 @@ pnpm-lock.yaml
 # keep a line for common files
 .env
 .env*.local
+
+# ML test users (credenciales en texto plano, nunca commitear)
+test-users.json
+**/test-users.json
+**/*-test-users*.json
