@@ -36,18 +36,8 @@ export default function AnalyticsPage() {
         setUserProfile(data);
 
         if (data.mercadolibre.connected) {
-          const testOrders = JSON.parse(localStorage.getItem('test_orders') || '[]');
-          const testProducts = JSON.parse(localStorage.getItem('test_products') || '[]');
-
-          // Limpiar datos antiguos si usan el formato viejo
-          if (testOrders.length > 0 && testOrders[0].amount !== undefined && testOrders[0].total_amount === undefined) {
-            console.log('Limpiando datos antiguos en analytics...');
-            localStorage.removeItem('test_products');
-            localStorage.removeItem('test_customers');
-            localStorage.removeItem('test_orders');
-            setLoading(false);
-            return;
-          }
+          const ordersRes = await fetch('/api/orders');
+          const testOrders: any[] = ordersRes.ok ? ((await ordersRes.json()).items ?? []) : [];
 
           // Datos de ventas por día
           const salesByDay = testOrders.reduce((acc: any, order: any) => {
@@ -62,11 +52,13 @@ export default function AnalyticsPage() {
             return acc;
           }, []);
 
-          // Datos de productos vendidos
-          const productSales = testProducts.map((product: any) => ({
-            name: product.title.substring(0, 20) + '...',
-            sold: product.sold_quantity || 0,
-            stock: product.available_quantity || 0,
+          // Datos de productos vendidos (agrupados por título de la orden)
+          const soldByTitle = new Map<string, number>();
+          testOrders.forEach((o: any) => soldByTitle.set(o.product_title, (soldByTitle.get(o.product_title) || 0) + 1));
+          const productSales = Array.from(soldByTitle.entries()).map(([title, sold]) => ({
+            name: title.substring(0, 20) + '...',
+            sold,
+            stock: 0,
           }));
 
           const totalRevenue = testOrders.reduce((sum: number, order: any) => sum + (order.total_amount || 0), 0);

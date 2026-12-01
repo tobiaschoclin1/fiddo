@@ -212,6 +212,7 @@ export async function GET(request: NextRequest) {
       const currentStats = buyerStats.get(buyerIdStr);
       const orderDate = order.date_created;
       const packId = (order.pack_id ?? order.id).toString();
+      const orderTotal = Number(order.total_amount ?? 0);
       const shippingId = order.shipping?.id || orderDetails?.shipping?.id;
       if ((!shippingMethod || !province) && shippingId) {
         try {
@@ -275,6 +276,7 @@ export async function GET(request: NextRequest) {
 
       if (currentStats) {
         currentStats.count += 1;
+        currentStats.totalSpent = (currentStats.totalSpent ?? 0) + orderTotal;
         if (new Date(orderDate) > new Date(currentStats.lastOrderDate)) {
           currentStats.lastOrderId = packId;
           currentStats.lastOrderDate = orderDate;
@@ -284,6 +286,7 @@ export async function GET(request: NextRequest) {
       } else {
         buyerStats.set(buyerIdStr, {
           count: 1,
+          totalSpent: orderTotal,
           lastOrderId: packId,
           lastOrderDate: orderDate,
           lastShippingMethod: shippingMethod || null,
@@ -329,6 +332,7 @@ export async function GET(request: NextRequest) {
         ...c,
         mercadolibreId: c.mercadolibreId.toString(),
         purchaseCount: stats?.count || 0,
+        totalSpent: stats?.totalSpent || 0,
         lastOrderId: stats?.lastOrderId || null,
         lastShippingMethod: stats?.lastShippingMethod || null,
         province: stats?.lastProvince || null,
