@@ -1,7 +1,8 @@
 // src/app/api/customers/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/session';
+import { getValidAccessToken } from '@/lib/mercadolibre-tokens';
 
 const provinceCodes: Record<string, string> = {
   'AR-C': 'Ciudad Autónoma de Buenos Aires',
@@ -31,54 +32,6 @@ const provinceCodes: Record<string, string> = {
 };
 
 // Crear una nueva instancia del cliente Prisma
-const prisma = new PrismaClient();
-
-// --- FUNCIÓN HELPER PARA REFRESCAR EL TOKEN DE MELI ---
-async function getValidAccessToken(userId: string) {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-
-  if (!user || !user.mercadolibreRefreshToken || !user.mercadolibreTokenExpiresAt) {
-    throw new Error('Usuario no conectado a Mercado Libre.');
-  }
-
-  // Si el token expira en los próximos 5 minutos, lo renovamos
-  if (new Date() > new Date(user.mercadolibreTokenExpiresAt.getTime() - 5 * 60 * 1000)) {
-    console.log('Token de Mercado Libre expirado o por expirar, renovando...');
-
-    const tokenResponse = await fetch('https://api.mercadolibre.com/oauth/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
-      body: new URLSearchParams({
-        grant_type: 'refresh_token',
-        client_id: process.env.MERCADOLIBRE_APP_ID!,
-        client_secret: process.env.MERCADOLIBRE_SECRET_KEY!,
-        refresh_token: user.mercadolibreRefreshToken,
-      }),
-    });
-
-    if (!tokenResponse.ok) throw new Error('No se pudo refrescar el token de Mercado Libre.');
-
-    const newTokens = await tokenResponse.json();
-    const expiresAt = new Date(Date.now() + newTokens.expires_in * 1000);
-
-    // Actualizamos los nuevos tokens en la base de datos
-    await prisma.user.update({
-      where: { id: userId },
-      data: {
-        mercadolibreAccessToken: newTokens.access_token,
-        mercadolibreRefreshToken: newTokens.refresh_token,
-        mercadolibreTokenExpiresAt: expiresAt,
-      },
-    });
-
-    return newTokens.access_token;
-  }
-
-  // Si el token actual es válido, lo devolvemos
-  return user.mercadolibreAccessToken;
-}
-
-// --- API PRINCIPAL PARA OBTENER CLIENTES ---
 export async function GET(request: NextRequest) {
   try {
     const currentUser = await getCurrentUser();
@@ -344,7 +297,5 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Error al obtener clientes:', error);
     return NextResponse.json({ message: 'Error en el servidor' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
