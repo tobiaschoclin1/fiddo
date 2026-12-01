@@ -13,12 +13,14 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const [showSplash, setShowSplash] = useState(true);
   const { notify } = useToast();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
+    setLoginError(null);
 
     try {
       const result = await signIn('credentials', {
@@ -28,7 +30,7 @@ export default function LoginPage() {
       });
 
       if (!result || result.error) {
-        throw new Error('Credenciales inválidas');
+        throw new Error('Email o contraseña incorrectos.');
       }
 
       router.push('/dashboard');
@@ -36,7 +38,9 @@ export default function LoginPage() {
 
     } catch (error: unknown) {
       console.error('Error al iniciar sesión:', error);
-      notify(error instanceof Error ? error.message : 'Algo salió mal');
+      const message = error instanceof Error ? error.message : 'Algo salió mal. Probá de nuevo.';
+      setLoginError(message);
+      notify(message, 'error');
     } finally {
       setIsLoading(false);
     }
@@ -110,6 +114,12 @@ export default function LoginPage() {
               className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-turquoise focus:outline-none focus:ring-2 focus:ring-fiddo-turquoise/50"
             />
           </div>
+
+          {loginError && (
+            <p role="alert" className="text-sm text-red-400 -mt-2">
+              {loginError}
+            </p>
+          )}
 
           <button
             type="submit"
