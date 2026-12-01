@@ -1,51 +1,12 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/session';
+import { getValidAccessToken } from '@/lib/mercadolibre-tokens';
 
-const prisma = new PrismaClient();
+const ML_API = 'https://api.mercadolibre.com';
 
-async function getValidAccessToken(userId: string) {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-
-  if (!user || !user.mercadolibreRefreshToken || !user.mercadolibreTokenExpiresAt) {
-    throw new Error('Usuario no conectado a Mercado Libre.');
-  }
-
-  if (new Date() > new Date(user.mercadolibreTokenExpiresAt.getTime() - 5 * 60 * 1000)) {
-    const tokenResponse = await fetch('https://api.mercadolibre.com/oauth/token', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Accept: 'application/json',
-      },
-      body: new URLSearchParams({
-        grant_type: 'refresh_token',
-        client_id: process.env.MERCADOLIBRE_APP_ID!,
-        client_secret: process.env.MERCADOLIBRE_SECRET_KEY!,
-        refresh_token: user.mercadolibreRefreshToken,
-      }),
-    });
-
-    if (!tokenResponse.ok) throw new Error('No se pudo refrescar el token de Mercado Libre.');
-
-    const newTokens = await tokenResponse.json();
-    const expiresAt = new Date(Date.now() + newTokens.expires_in * 1000);
-
-    await prisma.user.update({
-      where: { id: userId },
-      data: {
-        mercadolibreAccessToken: newTokens.access_token,
-        mercadolibreRefreshToken: newTokens.refresh_token,
-        mercadolibreTokenExpiresAt: expiresAt,
-      },
-    });
-
-    return newTokens.access_token;
-  }
-
-  return user.mercadolibreAccessToken;
-}
-
+// Promoción de precio por ítem: PRICE_DISCOUNT con deal_price absoluto.
+// Doc: POST /seller-promotions/items/{ITEM_ID}?app_version=v2
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -67,63 +28,37 @@ export async function POST(
 
     const accessToken = await getValidAccessToken(userId);
     const { id } = await params;
-    const productRes = await fetch(`https://api.mercadolibre.com/items/${id}` , {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        Accept: 'application/json',
-      },
+
+    const productRes = await fetch(`${ML_API}/items/${id}`, {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
     });
     if (!productRes.ok) {
-      return NextResponse.json(
-        { message: 'Producto no encontrado' },
-        { status: productRes.status }
-      );
+      return NextResponse.json({ message: 'Producto no encontrado' }, { status: productRes.status });
     }
     const productData = await productRes.json();
     const permalink = productData?.permalink ?? '';
     const originalPrice = Number(productData?.price ?? 0);
-    const marketplaceId = productData?.site_id || 'MLA';
-
-    const currencyId = productData?.currency_id || 'ARS';
-    const discountedPrice = Number(
-      (originalPrice * (1 - discount / 100)).toFixed(2)
-    );
+    const discountedPrice = Number((originalPrice * (1 - discount / 100)).toFixed(2));
 
     const promotionPayload = {
-      type: 'custom',
-      site_id: marketplaceId,
-      value_type: 'PERCENTAGE',
-      value: discount,
+      promotion_type: 'PRICE_DISCOUNT',
+      deal_price: discountedPrice,
       start_date: new Date().toISOString(),
       finish_date: new Date(expiresAt).toISOString(),
-      items: [{ item_id: id, price: discountedPrice, currency_id: currencyId }],
     };
 
-    const promoRes = await fetch(
-      'https://api.mercadolibre.com/seller-promotions/promotions?app_version=1',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(promotionPayload),
-      }
-    );
+    const promoRes = await fetch(`${ML_API}/seller-promotions/items/${id}?app_version=v2`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(promotionPayload),
+    });
 
     if (!promoRes.ok) {
-      let details: string | undefined;
-      try {
-        const errorJson = await promoRes.json();
-        details = JSON.stringify(errorJson);
-      } catch {
-        try {
-          details = await promoRes.text();
-        } catch {
-          details = undefined;
-        }
-      }
+      const details = await promoRes.text().catch(() => undefined);
       console.error('Mercado Libre promotion error:', promoRes.status, details);
       return NextResponse.json(
         { message: 'No se pudo aplicar la promoción', details },
@@ -131,9 +66,9 @@ export async function POST(
       );
     }
 
-    const promoData = await promoRes.json();
-    const promotionId = promoData.id as string;
-    const expirationDate = promoData.finish_date || promoData.finishDate || expiresAt;
+    const promoData = await promoRes.json().catch(() => ({}));
+    const promotionId = String(promoData.id ?? `${id}-PRICE_DISCOUNT`);
+    const expirationDate = promoData.finish_date ?? promotionPayload.finish_date;
 
     await prisma.product.upsert({
       where: { mercadolibreItemId: id },
@@ -161,8 +96,5 @@ export async function POST(
   } catch (error) {
     console.error('Error setting promotion:', error);
     return NextResponse.json({ message: 'Error en el servidor' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
-
