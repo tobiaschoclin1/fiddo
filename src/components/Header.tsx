@@ -8,7 +8,7 @@ export default function Header() {
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/brand/fiddo-logo.svg" alt="Fiddo" width={36} height={36} priority />
-          <span className="text-xl font-semibold tracking-tight" style={{color:"var(--fiddo-blue)"}}>
+          <span className="text-xl font-semibold tracking-tight" style={{color:"#F4F4F5"}}>
             Fiddo
           </span>
         </Link>

@@ -68,14 +68,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+    <main className="flex min-h-screen items-center justify-center bg-slate-950    p-4">
       <div className="w-full max-w-md space-y-8 rounded-2xl bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 p-8 shadow-2xl">
         <div className="text-center flex flex-col items-center">
           <img src="/brand/fiddo_new_logo.png" alt="Fiddo" className="h-20 w-auto mb-4" />
           <h1 className="font-bold text-3xl mb-2">
-            <span className="text-fiddo-blue">F</span>
+            <span className="text-slate-100">F</span>
             <span className="text-fiddo-orange">i</span>
-            <span className="text-fiddo-turquoise">ddo</span>
+            <span className="text-fiddo-orange">ddo</span>
           </h1>
           <h2 className="text-2xl font-bold text-white">
             Crear Cuenta
@@ -102,7 +102,7 @@ export default function RegisterPage() {
               placeholder="Tu nombre"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-turquoise focus:outline-none focus:ring-2 focus:ring-fiddo-turquoise/50"
+              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-orange focus:outline-none focus:ring-2 focus:ring-fiddo-orange/50"
             />
           </div>
 
@@ -119,7 +119,7 @@ export default function RegisterPage() {
               placeholder="tu@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-turquoise focus:outline-none focus:ring-2 focus:ring-fiddo-turquoise/50"
+              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-orange focus:outline-none focus:ring-2 focus:ring-fiddo-orange/50"
             />
           </div>
 
@@ -136,14 +136,14 @@ export default function RegisterPage() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-turquoise focus:outline-none focus:ring-2 focus:ring-fiddo-turquoise/50"
+              className="block w-full appearance-none rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-3 text-white placeholder-slate-400 focus:border-fiddo-orange focus:outline-none focus:ring-2 focus:ring-fiddo-orange/50"
             />
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 rounded-lg bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-semibold hover:shadow-2xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 rounded-lg bg-fiddo-orange   text-slate-950 font-semibold hover:shadow-2xl transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Creando cuenta...' : 'Crear cuenta'}
           </button>

@@ -58,7 +58,7 @@ export default function PerfilPage() {
   }
 
   return (
-    <div className="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="h-full bg-slate-800/60   ">
       {/* Header */}
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
         <h1 className="text-3xl font-bold text-white">Mi Perfil</h1>
@@ -70,7 +70,7 @@ export default function PerfilPage() {
         <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 mb-6">
           <div className="flex items-start justify-between mb-6">
             <div className="flex items-center gap-4">
-              <div className="h-20 w-20 bg-gradient-to-br from-fiddo-orange to-fiddo-turquoise rounded-full flex items-center justify-center text-4xl text-white font-bold">
+              <div className="h-20 w-20 bg-fiddo-orange   rounded-full flex items-center justify-center text-4xl text-slate-950 font-bold">
                 {userProfile?.user.name?.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -84,7 +84,7 @@ export default function PerfilPage() {
 
             <button
               onClick={() => setIsEditing(!isEditing)}
-              className="px-4 py-2 bg-fiddo-blue hover:bg-fiddo-blue-light text-white rounded-lg transition"
+              className="px-4 py-2 bg-slate-800 hover:bg-slate-800 text-white rounded-lg transition"
             >
               {isEditing ? 'Cancelar' : 'Editar'}
             </button>
@@ -118,7 +118,7 @@ export default function PerfilPage() {
             <div className="mt-6 flex gap-3">
               <button
                 onClick={handleSave}
-                className="px-6 py-2 bg-gradient-to-r from-fiddo-orange to-fiddo-orange-light text-white rounded-lg hover:shadow-lg transition"
+                className="px-6 py-2 bg-fiddo-orange   text-slate-950 rounded-lg hover:shadow-lg transition"
               >
                 Guardar cambios
               </button>
@@ -178,7 +178,7 @@ export default function PerfilPage() {
                 </p>
                 <button
                   onClick={initiateMLOAuth}
-                  className="px-4 py-2 bg-fiddo-orange text-white rounded-lg hover:shadow-lg transition"
+                  className="px-4 py-2 bg-fiddo-orange text-slate-950 rounded-lg hover:shadow-lg transition"
                 >
                   Conectar
                 </button>

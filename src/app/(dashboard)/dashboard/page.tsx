@@ -94,7 +94,7 @@ export default function DashboardPage() {
   const isConnected = userProfile?.mercadolibre.connected;
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="min-h-full bg-slate-800/60   ">
       {/* Header */}
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-4 lg:px-8 py-6">
         <div>
@@ -109,7 +109,7 @@ export default function DashboardPage() {
       <div className="p-4 lg:p-8 space-y-6 pb-20">
         {/* MercadoLibre Connection Status */}
         {!isConnected && (
-          <div className="bg-gradient-to-r from-yellow-600/20 to-yellow-500/20 border border-yellow-500/30 rounded-2xl p-6">
+          <div className="bg-slate-800/60   border border-yellow-500/30 rounded-2xl p-6">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-xl font-bold text-yellow-200 mb-2">{t('connectML')}</h3>
@@ -136,38 +136,38 @@ export default function DashboardPage() {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Total Products */}
-          <div className="bg-gradient-to-br from-fiddo-blue to-fiddo-blue-dark p-6 rounded-2xl shadow-xl">
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
             <div>
-              <p className="text-blue-200 text-sm font-medium">{t('products')}</p>
+              <p className="text-slate-300 text-sm font-medium">{t('products')}</p>
               <h3 className="text-4xl font-bold text-white mt-2">{stats.totalProducts}</h3>
-              <p className="text-blue-200/70 text-xs mt-2">{t('inCatalog')}</p>
+              <p className="text-slate-300/70 text-xs mt-2">{t('inCatalog')}</p>
             </div>
           </div>
 
           {/* Total Customers */}
-          <div className="bg-gradient-to-br from-fiddo-turquoise to-fiddo-turquoise-dark p-6 rounded-2xl shadow-xl">
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
             <div>
-              <p className="text-teal-200 text-sm font-medium">{t('customers')}</p>
+              <p className="text-slate-300 text-sm font-medium">{t('customers')}</p>
               <h3 className="text-4xl font-bold text-white mt-2">{stats.totalCustomers}</h3>
-              <p className="text-teal-200/70 text-xs mt-2">{t('total')}</p>
+              <p className="text-slate-300/70 text-xs mt-2">{t('total')}</p>
             </div>
           </div>
 
           {/* Total Orders */}
-          <div className="bg-gradient-to-br from-fiddo-orange to-fiddo-orange-dark p-6 rounded-2xl shadow-xl">
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
             <div>
-              <p className="text-orange-200 text-sm font-medium">{t('sales')}</p>
+              <p className="text-fiddo-orange text-sm font-medium">{t('sales')}</p>
               <h3 className="text-4xl font-bold text-white mt-2">{stats.totalOrders}</h3>
-              <p className="text-orange-200/70 text-xs mt-2">{t('thisMonth')}</p>
+              <p className="text-fiddo-orange text-xs mt-2">{t('thisMonth')}</p>
             </div>
           </div>
 
           {/* Revenue */}
-          <div className="bg-gradient-to-br from-purple-600 to-purple-800 p-6 rounded-2xl shadow-xl">
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
             <div>
-              <p className="text-purple-200 text-sm font-medium">{t('revenue')}</p>
+              <p className="text-slate-300 text-sm font-medium">{t('revenue')}</p>
               <h3 className="text-4xl font-bold text-white mt-2">${(stats.revenue || 0).toLocaleString()}</h3>
-              <p className="text-purple-200/70 text-xs mt-2">{t('thisMonth')}</p>
+              <p className="text-slate-300/70 text-xs mt-2">{t('thisMonth')}</p>
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function DashboardPage() {
                   e.stopPropagation();
                   initiateMLOAuth();
                 }}
-                className="px-6 py-2 bg-gradient-to-r from-fiddo-orange to-fiddo-orange-light text-white rounded-lg hover:shadow-lg transition"
+                className="px-6 py-2 bg-fiddo-orange   text-slate-950 rounded-lg hover:shadow-lg transition"
               >
                 {t('connect')}
               </button>
@@ -266,7 +266,7 @@ export default function DashboardPage() {
                       notify(t('errorInsertingData'), 'error');
                     }
                   }}
-                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-500 text-white rounded-lg hover:shadow-lg transition"
+                  className="px-6 py-2 bg-slate-800/60   text-white rounded-lg hover:shadow-lg transition"
                 >
                   {t('insertData')}
                 </button>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
                       notify(t('errorDeletingData'), 'error');
                     }
                   }}
-                  className="px-6 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:shadow-lg transition"
+                  className="px-6 py-2 bg-slate-800/60   text-white rounded-lg hover:shadow-lg transition"
                 >
                   {t('clearData')}
                 </button>
@@ -305,8 +305,8 @@ export default function DashboardPage() {
               onClick={() => router.push('/dashboard/productos')}
               className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:bg-slate-700/50 transition text-left group"
             >
-              <div className="h-12 w-12 bg-fiddo-blue/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
-                <svg className="h-6 w-6 text-fiddo-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="h-12 w-12 bg-slate-800/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <svg className="h-6 w-6 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
               </div>
@@ -318,8 +318,8 @@ export default function DashboardPage() {
               onClick={() => router.push('/dashboard/clientes')}
               className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:bg-slate-700/50 transition text-left group"
             >
-              <div className="h-12 w-12 bg-fiddo-turquoise/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
-                <svg className="h-6 w-6 text-fiddo-turquoise" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="h-12 w-12 bg-fiddo-orange/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <svg className="h-6 w-6 text-fiddo-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>

@@ -17,7 +17,7 @@ export default function Modal({
   return (
     <dialog ref={ref} className="rounded-2xl p-0 border shadow-xl w-full max-w-md backdrop:bg-black/30">
       <div className="p-5">
-        <h3 className="text-lg font-semibold text-[color:var(--fiddo-blue)]">{title}</h3>
+        <h3 className="text-lg font-semibold text-slate-100">{title}</h3>
         <div className="mt-3 text-sm text-neutral-700">{children}</div>
         <div className="mt-5 flex justify-end gap-2">
           <button 
