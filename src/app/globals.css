@@ -8,6 +8,9 @@
     background-color: #0B0C0E;
     color: #F4F4F5;
   }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Números, precios, métricas, fechas e IDs: alineados */
