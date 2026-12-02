@@ -95,7 +95,7 @@ export default function AnalyticsPage() {
 
   if (!userProfile?.mercadolibre.connected) {
     return (
-      <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="min-h-full bg-slate-800/60   ">
         <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
           <h1 className="text-3xl font-bold text-white">{t('analytics')}</h1>
           <p className="text-slate-400 mt-1">{t('viewAnalytics')}</p>
@@ -111,7 +111,7 @@ export default function AnalyticsPage() {
             <p className="text-slate-400 mb-6">{t('toViewAnalytics')}</p>
             <button
               onClick={initiateMLOAuth}
-              className="px-8 py-3 bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-semibold rounded-xl hover:shadow-2xl transition"
+              className="px-8 py-3 bg-fiddo-orange   text-slate-950 font-semibold rounded-xl hover:shadow-2xl transition"
             >
               {t('connectMercadoLibre')}
             </button>
@@ -122,7 +122,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="min-h-full bg-slate-800/60   ">
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-4 lg:px-8 py-6">
         <h1 className="text-3xl font-bold text-white">{t('analytics')}</h1>
         <p className="text-slate-400 mt-1">{t('salesAndPerformance')}</p>
@@ -131,22 +131,22 @@ export default function AnalyticsPage() {
       <div className="p-4 lg:p-8 space-y-6 pb-20">
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-fiddo-blue to-fiddo-blue-dark p-6 rounded-2xl shadow-xl">
-            <p className="text-blue-200 text-sm font-medium">{t('totalRevenue')}</p>
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
+            <p className="text-slate-300 text-sm font-medium">{t('totalRevenue')}</p>
             <h3 className="text-4xl font-bold text-white mt-2">${stats.totalRevenue.toLocaleString()}</h3>
-            <p className="text-blue-200/70 text-xs mt-2">{t('thisMonth')}</p>
+            <p className="text-slate-300/70 text-xs mt-2">{t('thisMonth')}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-fiddo-orange to-fiddo-orange-dark p-6 rounded-2xl shadow-xl">
-            <p className="text-orange-200 text-sm font-medium">{t('totalOrders')}</p>
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
+            <p className="text-fiddo-orange text-sm font-medium">{t('totalOrders')}</p>
             <h3 className="text-4xl font-bold text-white mt-2">{stats.totalOrders}</h3>
-            <p className="text-orange-200/70 text-xs mt-2">{t('thisMonth')}</p>
+            <p className="text-fiddo-orange text-xs mt-2">{t('thisMonth')}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-fiddo-turquoise to-fiddo-turquoise-dark p-6 rounded-2xl shadow-xl">
-            <p className="text-teal-200 text-sm font-medium">{t('avgOrderValue')}</p>
+          <div className="bg-slate-800/60 border border-white/[0.08] p-6 rounded-xl">
+            <p className="text-slate-300 text-sm font-medium">{t('avgOrderValue')}</p>
             <h3 className="text-4xl font-bold text-white mt-2">${Math.round(stats.avgOrderValue).toLocaleString()}</h3>
-            <p className="text-teal-200/70 text-xs mt-2">{t('perOrder')}</p>
+            <p className="text-slate-300/70 text-xs mt-2">{t('perOrder')}</p>
           </div>
         </div>
 

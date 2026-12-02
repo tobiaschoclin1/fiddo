@@ -68,7 +68,7 @@ export default function ProductosPage() {
   // Usuario no conectado a MercadoLibre
   if (!userProfile?.mercadolibre.connected) {
     return (
-      <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="min-h-full bg-slate-800/60   ">
         <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
           <h1 className="text-3xl font-bold text-white">{t('productos')}</h1>
           <p className="text-slate-400 mt-1">{t('manageCatalog')}</p>
@@ -84,7 +84,7 @@ export default function ProductosPage() {
             <p className="text-slate-400 mb-6">{t('toViewProducts')}</p>
             <button
               onClick={initiateMLOAuth}
-              className="px-8 py-3 bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-semibold rounded-xl hover:shadow-2xl transition"
+              className="px-8 py-3 bg-fiddo-orange   text-slate-950 font-semibold rounded-xl hover:shadow-2xl transition"
             >
               {t('connectMercadoLibre')}
             </button>
@@ -97,7 +97,7 @@ export default function ProductosPage() {
   // Usuario conectado pero sin productos
   if (products.length === 0) {
     return (
-      <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="min-h-full bg-slate-800/60   ">
         <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
           <h1 className="text-3xl font-bold text-white">{t('productos')}</h1>
           <p className="text-slate-400 mt-1">{t('manageCatalog')}</p>
@@ -119,7 +119,7 @@ export default function ProductosPage() {
 
   // Usuario conectado con productos
   return (
-    <div className="min-h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="min-h-full bg-slate-800/60   ">
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-4 lg:px-8 py-6">
         <h1 className="text-3xl font-bold text-white">{t('productos')}</h1>
         <p className="text-slate-400 mt-1">{products.length} {t('productsInCatalog')}</p>

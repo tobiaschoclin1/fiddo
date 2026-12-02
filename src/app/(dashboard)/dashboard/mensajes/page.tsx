@@ -133,7 +133,7 @@ function MensajesContent() {
 
   if (!userProfile?.mercadolibre.connected) {
     return (
-      <div className="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="h-full bg-slate-800/60   ">
         <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
           <h1 className="text-3xl font-bold text-white">{t('mensajes')}</h1>
           <p className="text-slate-400 mt-1">{t('manageConversations')}</p>
@@ -149,7 +149,7 @@ function MensajesContent() {
             <p className="text-slate-400 mb-6">{t('toManageMessages')}</p>
             <button
               onClick={initiateMLOAuth}
-              className="px-8 py-3 bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-semibold rounded-xl hover:shadow-2xl transition"
+              className="px-8 py-3 bg-fiddo-orange   text-slate-950 font-semibold rounded-xl hover:shadow-2xl transition"
             >
               {t('connect')} MercadoLibre
             </button>
@@ -160,7 +160,7 @@ function MensajesContent() {
   }
 
   return (
-    <div className="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="h-full bg-slate-800/60   ">
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
         <h1 className="text-3xl font-bold text-white">{t('mensajes')}</h1>
         <p className="text-slate-400 mt-1">{t('sendMessagesToCustomers')}</p>
@@ -186,7 +186,7 @@ function MensajesContent() {
                       onChange={() => toggleCustomer(customer.id)}
                       className="rounded border-slate-500 text-fiddo-orange focus:ring-fiddo-orange"
                     />
-                    <div className="h-10 w-10 bg-gradient-to-br from-fiddo-orange to-fiddo-turquoise rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                    <div className="h-10 w-10 bg-fiddo-orange   rounded-full flex items-center justify-center text-slate-950 font-bold flex-shrink-0">
                       {customer.name?.charAt(0).toUpperCase() || '?'}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -211,14 +211,14 @@ function MensajesContent() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t('writeMessageHere')}
-              className="w-full h-[400px] px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fiddo-turquoise resize-none"
+              className="w-full h-[400px] px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fiddo-orange resize-none"
             />
             <div className="mt-4 flex items-center justify-between">
               <p className="text-sm text-slate-400">{message.length} {t('characters')}</p>
               <button
                 onClick={handleSendMessage}
                 disabled={sending || selectedCustomers.size === 0 || !message.trim()}
-                className="px-8 py-3 bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-semibold rounded-xl hover:shadow-2xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-3 bg-fiddo-orange   text-slate-950 font-semibold rounded-xl hover:shadow-2xl transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {sending ? t('sending') : `${t('send')} (${selectedCustomers.size})`}
               </button>

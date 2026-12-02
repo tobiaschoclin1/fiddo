@@ -57,13 +57,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const getColors = (type: ToastType) => {
     switch (type) {
       case 'success':
-        return 'bg-gradient-to-r from-green-600 to-green-500 border-green-400';
+        return 'bg-slate-800/60   border-green-400';
       case 'error':
-        return 'bg-gradient-to-r from-red-600 to-red-500 border-red-400';
+        return 'bg-slate-800/60   border-red-400';
       case 'warning':
-        return 'bg-gradient-to-r from-yellow-600 to-yellow-500 border-yellow-400';
+        return 'bg-slate-800/60   border-yellow-400';
       default:
-        return 'bg-gradient-to-r from-fiddo-blue to-fiddo-turquoise border-fiddo-turquoise';
+        return 'bg-slate-800/60   border-fiddo-orange';
     }
   };
 

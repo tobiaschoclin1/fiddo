@@ -39,7 +39,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   );
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+    <div className="flex h-screen bg-slate-950    overflow-hidden">
       {/* Mobile Overlay */}
       {isSidebarOpen && (
         <div
@@ -63,9 +63,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {isSidebarOpen && (
               <div>
                 <h1 className="font-bold text-xl">
-                  <span className="text-fiddo-blue">F</span>
+                  <span className="text-slate-100">F</span>
                   <span className="text-fiddo-orange">i</span>
-                  <span className="text-fiddo-turquoise">ddo</span>
+                  <span className="text-fiddo-orange">ddo</span>
                 </h1>
                 <p className="text-xs text-slate-400">Smart management</p>
               </div>
@@ -89,7 +89,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               href={item.path}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
                 pathname === item.path
-                  ? 'bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white shadow-lg'
+                  ? 'bg-fiddo-orange   text-slate-950 shadow-lg'
                   : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'
               }`}
             >
@@ -142,9 +142,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-2">
             <img src="/brand/fiddo_new_logo.png" alt="Fiddo" className="h-8 w-auto" />
             <h1 className="font-bold text-lg">
-              <span className="text-fiddo-blue">F</span>
+              <span className="text-slate-100">F</span>
               <span className="text-fiddo-orange">i</span>
-              <span className="text-fiddo-turquoise">ddo</span>
+              <span className="text-fiddo-orange">ddo</span>
             </h1>
           </div>
 

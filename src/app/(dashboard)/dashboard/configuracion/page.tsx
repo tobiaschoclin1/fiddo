@@ -16,7 +16,7 @@ export default function ConfiguracionPage() {
   };
 
   return (
-    <div className="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="h-full bg-slate-800/60   ">
       {/* Header */}
       <header className="bg-slate-800/30 backdrop-blur-sm border-b border-slate-700/50 px-8 py-6">
         <h1 className="text-3xl font-bold text-white">Configuración</h1>
@@ -80,7 +80,7 @@ export default function ConfiguracionPage() {
                   onChange={(e) => setConfig({ ...config, darkMode: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-fiddo-turquoise/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-fiddo-turquoise"></div>
+                <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-fiddo-orange/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-fiddo-orange"></div>
               </label>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function ConfiguracionPage() {
         {/* Save Button */}
         <button
           onClick={handleSave}
-          className="w-full py-4 bg-gradient-to-r from-fiddo-orange to-fiddo-turquoise text-white font-bold rounded-xl hover:shadow-2xl transition"
+          className="w-full py-4 bg-fiddo-orange   text-slate-950 font-bold rounded-xl hover:shadow-2xl transition"
         >
           Guardar configuración
         </button>
